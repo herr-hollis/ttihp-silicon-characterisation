@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "Silicon Probe"      # Project title
+  title:        "Silicon Characterisation Project"      # Project title
   author:       "Hollis Francis"      # Your name
   discord:      ".mathprofessor"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Ring-oscillator bank, mismatch array, adder timing loops to measure gate delay versus temperature and within-die variation on IHP's open 130 nm PDK."      # One line description of what your project does
