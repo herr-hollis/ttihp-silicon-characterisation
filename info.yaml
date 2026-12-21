@@ -18,33 +18,34 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "si_core.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
+  ui[0]: "gate_start"
+  ui[1]: "ring_en"
+  ui[2]: "div_sel0"
+  ui[3]: "div_sel1"
+  ui[4]: "byte_sel"
   ui[5]: ""
   ui[6]: ""
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "count0"
+  uo[1]: "count1"
+  uo[2]: "count2"
+  uo[3]: "count3"
+  uo[4]: "count4"
+  uo[5]: "count5"
+  uo[6]: "count6"
+  uo[7]: "count7"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
+  uio[0]: "gate_done"
+  uio[1]: "div_out"
   uio[2]: ""
   uio[3]: ""
   uio[4]: ""
