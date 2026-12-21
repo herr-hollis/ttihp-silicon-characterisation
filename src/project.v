@@ -11,17 +11,30 @@ module tt_um_herrhollis_si_characterisation (
     input  wire [7:0] uio_in,   // IOs: Input path
     output wire [7:0] uio_out,  // IOs: Output path
     output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
-    input  wire       ena,      // always 1 when the design is powered, so you can ignore it
+    input  wire       ena,      // always 1 when the design is powered
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+    wire       div_out;
+    wire       gate_done;
+    wire [7:0] data;
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
-  assign uio_out = 0;
-  assign uio_oe  = 0;
+    si_core core (
+        .clk       (clk),
+        .rst_n     (rst_n),
+        .gate_start(ui_in[0]),
+        .ring_en   (ui_in[1]),
+        .div_sel   (ui_in[3:2]),
+        .byte_sel  (ui_in[4]),
+        .data      (data),
+        .gate_done (gate_done),
+        .div_out   (div_out)
+    );
 
-  // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+    assign uo_out  = data;
+    assign uio_out = {6'b000000, div_out, gate_done};
+    assign uio_oe  = 8'b00000011;
 
+    // unused inputs
+    wire _unused = &{ena, uio_in, ui_in[7:5], 1'b0};
 endmodule
